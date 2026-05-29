@@ -27,12 +27,13 @@ def support_rule(r, precomputed_partitions):
     for i, partition in enumerate(precomputed_partitions):
         if r[i] != -1:
             fuzzy_set = partition.get_linguistic_variables()[int(r[i])]
+            params = [float(p) for p in fuzzy_set.membership_parameters]
             if fuzzy_set.name == 'Low':
-                S_r.append([float('-inf'), fuzzy_set.membership_parameters[-1]])
+                S_r.append([float('-inf'), params[-1]])
             elif fuzzy_set.name == 'High':
-                S_r.append([fuzzy_set.membership_parameters[0], float('inf')])
+                S_r.append([params[0], float('inf')])
             else:
-                S_r.append([fuzzy_set.membership_parameters[0], fuzzy_set.membership_parameters[-1]])
+                S_r.append([params[0], params[-1]])
         else:
             S_r.append([float('-inf'), float('inf')])
     return S_r
